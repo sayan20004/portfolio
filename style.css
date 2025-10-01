@@ -1,0 +1,117 @@
+/* --- Global Reset & Basics --- */
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --secondary-text-color: #a0a0a0;
+    --link-color: #ffffff;
+    --link-hover-color: #909090;
+    --border-color: #333;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center; /* Center the content block */
+}
+
+/* --- Content Container (for Blur/Fade-In Effect) --- */
+#content {
+    max-width: 700px;
+    width: 100%;
+    /* Default state is visible */
+    transition: opacity 1s ease-out, filter 1s ease-out;
+}
+
+.content-hidden {
+    /* Initial state (the "splash blur" effect) */
+    opacity: 0;
+    filter: blur(5px);
+}
+
+/* --- Typography & Elements --- */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    border-bottom: 1px solid var(--secondary-text-color); /* Underline style */
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+a:hover {
+    color: var(--link-hover-color);
+    border-bottom-color: var(--link-hover-color);
+}
+
+ul, ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+/* --- Header/Nav Styling --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+}
+
+.nav-link {
+    margin-right: 20px;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent; /* Remove default link underline */
+}
+
+.nav-link:hover {
+    border-bottom-color: var(--link-color);
+}
+
+.social-links a {
+    margin-left: 15px;
+    /* Remove underline for social links */
+    border-bottom: none; 
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- Project & Contributions Styling --- */
+.project-name, .repo {
+    font-weight: bold;
+}
+
+.metric {
+    color: var(--secondary-text-color);
+    font-size: 0.85rem;
+    float: right;
+    line-height: 1.6; /* Align with list item text */
+}
+
+/* Adjust list items to look like the image */
+.projects ol li, .contributions ul li, .intro ul li {
+    padding-left: 0;
+}
